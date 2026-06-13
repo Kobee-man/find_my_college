@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>院校库 · 研径</title>
+<meta name="description" content="按地区、层次、学科筛选考研院校。" />
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="assets/theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/theme.css" />
+</head>
+<body class="font-sans">
+<div class="grain"></div>
+<div data-shared="nav"></div>
+
+<!-- 搜索头 -->
+<section class="mesh-bg pt-28 pb-10 border-b border-ink/8">
+  <div class="mx-auto max-w-6xl px-5">
+    <h1 class="font-serif font-black text-3xl tracking-tight">院校库</h1>
+    <p class="mt-2 text-ink/50 text-sm">共收录 138 所院校 · 支持按地区、层次、学科强度筛选</p>
+    <div class="mt-6 flex items-center gap-2 rounded-2xl bg-white hairline p-2 shadow-[0_18px_40px_-28px_rgba(27,26,23,0.4)] max-w-2xl">
+      <span class="pl-3 text-ink/30 text-lg">⌕</span>
+      <input type="text" value="计算机" class="flex-1 bg-transparent outline-none text-sm placeholder:text-ink/35 py-2" placeholder="搜索学校或专业" />
+      <button class="rounded-xl bg-accent text-white text-sm px-5 py-2.5 hover:bg-accent-deep transition active:scale-[0.98]">查询</button>
+    </div>
+  </div>
+</section>
+
+<!-- 主体:左筛选 右结果 -->
+<section class="mx-auto max-w-6xl px-5 py-10 grid lg:grid-cols-12 gap-8">
+  <!-- 筛选侧栏 -->
+  <aside class="lg:col-span-3">
+    <div class="lg:sticky lg:top-24 space-y-6">
+      <div class="rounded-2xl bg-white hairline card-soft p-5">
+        <div class="flex items-center justify-between">
+          <h3 class="font-medium">筛选</h3>
+          <button class="tag text-accent hover:underline">重置</button>
+        </div>
+        <div class="mt-4">
+          <div class="tag text-ink/40 mb-2">地区</div>
+          <div class="flex flex-wrap gap-1.5">
+            <button class="tag rounded-full bg-accent text-white px-3 py-1">全部</button>
+            <button class="tag rounded-full hairline px-3 py-1 hover:border-accent/40 hover:text-accent transition">北京</button>
+            <button class="tag rounded-full hairline px-3 py-1 hover:border-accent/40 hover:text-accent transition">上海</button>
+            <button class="tag rounded-full hairline px-3 py-1 hover:border-accent/40 hover:text-accent transition">江苏</button>
+            <button class="tag rounded-full hairline px-3 py-1 hover:border-accent/40 hover:text-accent transition">广东</button>
+          </div>
+        </div>
+        <div class="mt-5">
+          <div class="tag text-ink/40 mb-2">院校层次</div>
+          <label class="flex items-center gap-2 text-sm py-1 cursor-pointer"><input type="checkbox" checked class="accent-accent" /> 985</label>
+          <label class="flex items-center gap-2 text-sm py-1 cursor-pointer"><input type="checkbox" checked class="accent-accent" /> 211</label>
+          <label class="flex items-center gap-2 text-sm py-1 cursor-pointer"><input type="checkbox" class="accent-accent" /> 双一流</label>
+          <label class="flex items-center gap-2 text-sm py-1 cursor-pointer"><input type="checkbox" class="accent-accent" /> 自划线</label>
+        </div>
+        <div class="mt-5">
+          <div class="tag text-ink/40 mb-2">学科评估 ≥</div>
+          <select class="w-full hairline bg-paper rounded-lg text-sm px-3 py-2 outline-none">
+            <option>不限</option><option>A 类</option><option selected>B+ 及以上</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- 结果列表 -->
+  <div class="lg:col-span-9">
+    <div class="flex items-center justify-between mb-4">
+      <p class="text-sm text-ink/50">找到 <b class="text-ink">24</b> 所匹配院校</p>
+      <select class="hairline bg-white rounded-lg text-sm px-3 py-2 outline-none text-ink/70">
+        <option>按学科强度排序</option><option>按报录比排序</option><option>按招生规模排序</option>
+      </select>
+    </div>
+    <div class="space-y-3" id="results"></div>
+
+    <!-- 分页 -->
+    <div class="mt-8 flex justify-center items-center gap-1.5 text-sm">
+      <button class="w-9 h-9 rounded-lg hairline bg-white hover:border-accent/40 transition">‹</button>
+      <button class="w-9 h-9 rounded-lg bg-accent text-white">1</button>
+      <button class="w-9 h-9 rounded-lg hairline bg-white hover:border-accent/40 hover:text-accent transition">2</button>
+      <button class="w-9 h-9 rounded-lg hairline bg-white hover:border-accent/40 hover:text-accent transition">3</button>
+      <button class="w-9 h-9 rounded-lg hairline bg-white hover:border-accent/40 transition">›</button>
+    </div>
+  </div>
+</section>
+
+<script>
+  var schools = [
+    ['#94070A','北','北京大学','北京 · 综合', 'A', '14:1', ['985','211','双一流']],
+    ['#660874','清','清华大学','北京 · 综合', 'A+', '13:1', ['985','211','双一流']],
+    ['#003F88','浙','浙江大学','杭州 · 综合', 'A', '11:1', ['985','211','双一流']],
+    ['#0F4C3A','复','复旦大学','上海 · 综合', 'A', '12:1', ['985','211','双一流']],
+    ['#1B3A6B','交','上海交通大学','上海 · 综合', 'A+', '15:1', ['985','211','双一流']],
+    ['#7A1F2B','东','东南大学','南京 · 理工', 'A-', '9:1', ['985','211','双一流']],
+  ];
+  document.getElementById('results').innerHTML = schools.map(function(s){
+    var tags = s[6].map(function(t){return '<span class="tag rounded bg-accent-soft text-accent px-1.5 py-0.5">'+t+'</span>';}).join('');
+    return '<a href="university.html" class="reveal group flex items-center gap-4 rounded-2xl bg-white hairline card-soft p-4 lift">'+
+      crest(s[0], s[1], 52)+
+      '<div class="flex-1 min-w-0">'+
+        '<div class="flex items-center gap-2 flex-wrap"><h3 class="font-serif font-bold text-lg">'+s[2]+'</h3>'+tags+'</div>'+
+        '<p class="tag text-ink/40 mt-1">'+s[3]+'</p>'+
+      '</div>'+
+      '<div class="hidden sm:flex items-center gap-6 text-center shrink-0">'+
+        '<div><div class="font-serif font-bold">'+s[4]+'</div><div class="tag text-ink/40">计算机评估</div></div>'+
+        '<div><div class="font-serif font-bold text-accent">'+s[5]+'</div><div class="tag text-ink/40">报录比</div></div>'+
+      '</div>'+
+      '<span class="text-ink/30 group-hover:text-accent group-hover:translate-x-1 transition shrink-0">→</span></a>';
+  }).join('');
+  // 重新触发 reveal(列表是脚本生成的)
+  document.querySelectorAll('#results .reveal').forEach(function(el){ el.classList.add('in'); });
+</script>
+
+<div data-shared="footer"></div>
+</body>
+</html>

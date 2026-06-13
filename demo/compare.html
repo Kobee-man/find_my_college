@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>专业对比 · 研径</title>
+<meta name="description" content="多所院校同专业横向对比:分数线、报录比、学科评估、招生规模。" />
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="assets/theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/theme.css" />
+</head>
+<body class="font-sans">
+<div class="grain"></div>
+<div data-shared="nav"></div>
+
+<!-- 头部 -->
+<section class="mesh-bg pt-28 pb-10 border-b border-ink/8">
+  <div class="mx-auto max-w-6xl px-5">
+    <h1 class="font-serif font-black text-3xl tracking-tight">专业横向对比</h1>
+    <p class="mt-2 text-ink/50 text-sm">同一专业,多所院校并排看。分数线、报录比、学科评估一目了然。</p>
+    <div class="mt-6 flex flex-wrap items-center gap-3">
+      <span class="text-sm text-ink/50">当前专业</span>
+      <select class="hairline bg-white rounded-lg text-sm px-4 py-2.5 outline-none font-medium">
+        <option>计算机科学与技术(学硕)</option>
+        <option>软件工程(专硕)</option>
+        <option>金融(专硕)</option>
+      </select>
+      <button class="rounded-lg hairline bg-white text-sm px-4 py-2.5 hover:border-accent/40 hover:text-accent transition">＋ 添加院校</button>
+    </div>
+  </div>
+</section>
+
+<!-- 对比表 -->
+<section class="mx-auto max-w-6xl px-5 py-12">
+  <div class="reveal rounded-2.5xl bg-white hairline card-soft overflow-hidden">
+    <div class="overflow-x-auto">
+      <table class="w-full text-sm min-w-[760px]">
+        <thead>
+          <tr class="border-b border-ink/8">
+            <th class="text-left font-medium text-ink/40 tag px-5 py-4 w-40">对比维度</th>
+            <th class="px-4 py-4" id="h1"></th>
+            <th class="px-4 py-4 bg-accent-soft/40" id="h2"></th>
+            <th class="px-4 py-4" id="h3"></th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-ink/6" id="rows"></tbody>
+      </table>
+    </div>
+  </div>
+  <p class="text-xs text-ink/40 mt-3">高亮列为综合竞争性价比推荐。数据为示例,以院校官方公布为准。</p>
+
+  <!-- AI 解读卡 -->
+  <div class="reveal mt-8 rounded-2.5xl bg-ink text-white p-6 md:p-8 flex flex-col md:flex-row gap-6 items-start">
+    <span class="grid place-items-center w-11 h-11 rounded-full bg-white/10 font-serif shrink-0">研</span>
+    <div>
+      <h3 class="font-serif font-bold text-lg">AI 对比解读</h3>
+      <p class="mt-2 text-sm text-white/70 leading-relaxed">三所院校中,<b class="text-white">华中科技大学</b>报录比最友好(9:1)且复试线适中,适合求稳;<b class="text-white">北京大学</b>学科评估与平台最强但竞争极高,适合冲刺;<b class="text-white">东南大学</b>分数线最低,是稳妥保底选择。结合你的估分,可优先华科。</p>
+      <div class="mt-3 flex flex-wrap gap-1.5">
+        <span class="tag rounded-full bg-white/10 px-2 py-0.5">来源:研招网 2024</span>
+        <span class="tag rounded-full bg-white/10 px-2 py-0.5">各校研究生院</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  var cols = [
+    {crest:['#94070A','北'], name:'北京大学', loc:'北京', line:'360', plan:'42', ratio:'14:1', grade:'A', enroll:'4,100', hl:false},
+    {crest:['#0E5E3E','华'], name:'华中科技大学', loc:'武汉', line:'335', plan:'95', ratio:'9:1', grade:'A', enroll:'7,200', hl:true},
+    {crest:['#7A1F2B','东'], name:'东南大学', loc:'南京', line:'320', plan:'60', ratio:'7:1', grade:'A-', enroll:'5,400', hl:false},
+  ];
+  // 表头
+  ['h1','h2','h3'].forEach(function(id,i){
+    var c = cols[i];
+    document.getElementById(id).innerHTML =
+      '<div class="flex flex-col items-center gap-2">'+crest(c.crest[0],c.crest[1],52)+
+      '<div class="text-center"><div class="font-serif font-bold text-base">'+c.name+'</div>'+
+      '<div class="tag text-ink/40">'+c.loc+'</div></div>'+
+      (c.hl?'<span class="tag rounded-full bg-accent text-white px-2 py-0.5">推荐</span>':'')+'</div>';
+  });
+  // 行
+  var metrics = [
+    ['2024 复试线','line','line'],
+    ['报录比','ratio','ratio'],
+    ['计划招生','plan','plan'],
+    ['学科评估','grade','grade'],
+    ['年招生规模','enroll','enroll'],
+  ];
+  document.getElementById('rows').innerHTML = metrics.map(function(m){
+    var cells = cols.map(function(c){
+      var v = c[m[1]];
+      var strong = (m[1]==='ratio'||m[1]==='line') && c.hl;
+      return '<td class="px-4 py-4 text-center '+(c.hl?'bg-accent-soft/30':'')+'">'+
+        '<span class="font-serif font-bold text-lg '+(strong?'text-accent':'')+'">'+v+'</span></td>';
+    }).join('');
+    return '<tr><td class="px-5 py-4 text-ink/55">'+m[0]+'</td>'+cells+'</tr>';
+  }).join('');
+</script>
+
+<div data-shared="footer"></div>
+</body>
+</html>

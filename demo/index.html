@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>研径 · 考研择校知识库</title>
+<meta name="description" content="基于真实院校数据的考研择校知识库:分数线、报录比、学科评估、AI 对话问答与智能推荐。" />
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="assets/theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/theme.css" />
+</head>
+<body class="font-sans">
+<div class="grain"></div>
+
+<!-- 浮岛玻璃导航(由 theme.js 注入,含移动端菜单) -->
+<div data-shared="nav"></div>
+
+<!-- Hero -->
+<section class="mesh-bg min-h-[100dvh] flex items-center pt-28 pb-20">
+  <div class="mx-auto max-w-6xl px-5 grid lg:grid-cols-12 gap-12 items-center w-full">
+    <!-- 左:文案 -->
+    <div class="lg:col-span-7">
+      <span class="tag inline-flex items-center gap-2 rounded-full bg-accent-soft text-accent px-3 py-1 font-medium">
+        <span class="w-1.5 h-1.5 rounded-full bg-accent"></span>覆盖 138 所院校 · 近 6 年真实数据
+      </span>
+      <h1 class="mt-6 font-serif font-black leading-[1.08] text-5xl md:text-6xl tracking-tight">
+        把择校这件事,<br />交给<span class="text-accent">数据</span>和会查证的 AI。
+      </h1>
+      <p class="mt-6 text-ink/60 text-lg leading-relaxed max-w-xl">
+        分数线、报录比、招生人数、学科评估,一处查全。再用对话式 AI 把零散数据讲清楚,每个结论都附来源。
+      </p>
+      <!-- 搜索框 -->
+      <div class="mt-8 flex items-center gap-2 rounded-2xl bg-white hairline p-2 shadow-[0_18px_40px_-28px_rgba(27,26,23,0.4)] max-w-xl">
+        <span class="pl-3 text-ink/30 text-lg">⌕</span>
+        <input type="text" placeholder="搜学校、专业,或直接问「北大计算机报录比多少」"
+          class="flex-1 bg-transparent outline-none text-sm placeholder:text-ink/35 py-2" />
+        <button class="rounded-xl bg-accent text-white text-sm px-5 py-2.5 hover:bg-accent-deep transition active:scale-[0.98]">查询</button>
+      </div>
+      <div class="mt-5 flex flex-wrap items-center gap-2 text-xs text-ink/45">
+        <span>热门:</span>
+        <a href="#" class="rounded-full hairline bg-white/60 px-3 py-1 hover:border-accent/40 hover:text-accent transition">计算机 学硕</a>
+        <a href="#" class="rounded-full hairline bg-white/60 px-3 py-1 hover:border-accent/40 hover:text-accent transition">新闻传播</a>
+        <a href="#" class="rounded-full hairline bg-white/60 px-3 py-1 hover:border-accent/40 hover:text-accent transition">应用统计</a>
+        <a href="#" class="rounded-full hairline bg-white/60 px-3 py-1 hover:border-accent/40 hover:text-accent transition">法律硕士</a>
+      </div>
+    </div>
+
+    <!-- 右:数据卡片(Bento) -->
+    <div class="lg:col-span-5 grid grid-cols-2 gap-4">
+      <div class="col-span-2 rounded-2.5xl bg-white hairline card-soft p-5 lift">
+        <div class="flex items-center justify-between">
+          <span class="tag text-ink/40">报录比趋势 · 计算机(学硕)</span>
+          <span class="tag text-accent">2019 → 2024</span>
+        </div>
+        <!-- 迷你柱状图 -->
+        <div class="mt-4 flex items-end gap-2 h-24">
+          <div class="flex-1 rounded-t-md bg-accent/15" style="height:42%"></div>
+          <div class="flex-1 rounded-t-md bg-accent/25" style="height:55%"></div>
+          <div class="flex-1 rounded-t-md bg-accent/40" style="height:63%"></div>
+          <div class="flex-1 rounded-t-md bg-accent/55" style="height:78%"></div>
+          <div class="flex-1 rounded-t-md bg-accent/75" style="height:88%"></div>
+          <div class="flex-1 rounded-t-md bg-accent" style="height:100%"></div>
+        </div>
+        <div class="mt-3 flex justify-between text-[11px] text-ink/40">
+          <span>8:1</span><span>报名增速持续高于扩招</span><span>15:1</span>
+        </div>
+      </div>
+      <div class="rounded-2.5xl bg-ink text-white p-5 lift">
+        <div class="text-4xl font-serif font-black">A+</div>
+        <div class="mt-1 text-xs text-white/55">学科评估最高档<br />一键横向对比</div>
+      </div>
+      <div class="rounded-2.5xl bg-white hairline card-soft p-5 lift">
+        <div class="text-4xl font-serif font-black text-accent">320</div>
+        <div class="mt-1 text-xs text-ink/45">近三年复试线<br />中位分</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 院校库 -->
+<section id="schools" class="mx-auto max-w-6xl px-5 py-24">
+  <div class="reveal max-w-2xl">
+    <h2 class="font-serif font-black text-3xl md:text-4xl tracking-tight">热门院校速览</h2>
+    <p class="mt-3 text-ink/55 leading-relaxed">点开任意一所,查看招生专业、历年分数线趋势与学科评估。数据均标注年份与来源。</p>
+  </div>
+
+  <div class="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+    <!-- 卡片 1 清华 -->
+    <article class="reveal group rounded-2.5xl bg-white hairline card-soft p-6 lift">
+      <div class="flex items-start gap-4">
+        <div class="crest-ring rounded-full shrink-0">
+          <svg width="56" height="56" viewBox="0 0 56 56" class="rounded-full">
+            <circle cx="28" cy="28" r="28" fill="#660874"/>
+            <circle cx="28" cy="28" r="20" fill="none" stroke="#fff" stroke-width="1.2" opacity=".7"/>
+            <text x="28" y="34" text-anchor="middle" fill="#fff" font-family="Noto Serif SC,serif" font-weight="900" font-size="18">清</text>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <h3 class="font-serif font-bold text-lg leading-tight">清华大学</h3>
+          <p class="text-xs text-ink/40 mt-0.5">北京 · 综合 · 自划线</p>
+          <div class="mt-2 flex flex-wrap gap-1.5">
+            <span class="tag rounded bg-accent-soft text-accent px-1.5 py-0.5">985</span>
+            <span class="tag rounded bg-accent-soft text-accent px-1.5 py-0.5">211</span>
+            <span class="tag rounded bg-accent-soft text-accent px-1.5 py-0.5">双一流</span>
+          </div>
+        </div>
+      </div>
+      <p class="mt-4 text-sm text-ink/55 leading-relaxed">工科见长的顶尖学府,计算机、电子、自动化等学科长期位列全国第一档。</p>
+      <div class="mt-5 grid grid-cols-3 gap-2 text-center border-t border-ink/8 pt-4">
+        <div><div class="font-serif font-bold text-lg">A+ ×21</div><div class="tag text-ink/40">学科评估</div></div>
+        <div><div class="font-serif font-bold text-lg">3,800</div><div class="tag text-ink/40">年招生</div></div>
+        <div><div class="font-serif font-bold text-lg text-accent">较高</div><div class="tag text-ink/40">竞争度</div></div>
+      </div>
+    </article>
+
+    <!-- 卡片 2 北大 -->
+    <article class="reveal group rounded-2.5xl bg-white hairline card-soft p-6 lift">
+      <div class="flex items-start gap-4">
+        <div class="crest-ring rounded-full shrink-0">
+          <svg width="56" height="56" viewBox="0 0 56 56" class="rounded-full">
+            <circle cx="28" cy="28" r="28" fill="#94070A"/>
+            <circle cx="28" cy="28" r="20" fill="none" stroke="#fff" stroke-width="1.2" opacity=".7"/>
+            <text x="28" y="34" text-anchor="middle" fill="#fff" font-family="Noto Serif SC,serif" font-weight="900" font-size="18">北</text>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <h3 class="font-serif font-bold text-lg leading-tight">北京大学</h3>
+          <p class="text-xs text-ink/40 mt-0.5">北京 · 综合 · 自划线</p>
+          <div class="mt-2 flex flex-wrap gap-1.5">
+            <span class="tag rounded bg-accent-soft text-accent px-1.5 py-0.5">985</span>
+            <span class="tag rounded bg-accent-soft text-accent px-1.5 py-0.5">211</span>
+            <span class="tag rounded bg-accent-soft text-accent px-1.5 py-0.5">双一流</span>
+          </div>
+        </div>
+      </div>
+      <p class="mt-4 text-sm text-ink/55 leading-relaxed">文理基础学科与医学、经济、法学全面领先,人文社科报考热度常年居首。</p>
+      <div class="mt-5 grid grid-cols-3 gap-2 text-center border-t border-ink/8 pt-4">
+        <div><div class="font-serif font-bold text-lg">A+ ×21</div><div class="tag text-ink/40">学科评估</div></div>
+        <div><div class="font-serif font-bold text-lg">4,100</div><div class="tag text-ink/40">年招生</div></div>
+        <div><div class="font-serif font-bold text-lg text-accent">极高</div><div class="tag text-ink/40">竞争度</div></div>
+      </div>
+    </article>
+
+    <!-- 卡片 3 浙大 -->
+    <article class="reveal group rounded-2.5xl bg-white hairline card-soft p-6 lift">
+      <div class="flex items-start gap-4">
+        <div class="crest-ring rounded-full shrink-0">
+          <svg width="56" height="56" viewBox="0 0 56 56" class="rounded-full">
+            <circle cx="28" cy="28" r="28" fill="#003F88"/>
+            <circle cx="28" cy="28" r="20" fill="none" stroke="#fff" stroke-width="1.2" opacity=".7"/>
+            <text x="28" y="34" text-anchor="middle" fill="#fff" font-family="Noto Serif SC,serif" font-weight="900" font-size="18">浙</text>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <h3 class="font-serif font-bold text-lg leading-tight">浙江大学</h3>
+          <p class="text-xs text-ink/40 mt-0.5">杭州 · 综合 · 自划线</p>
+          <div class="mt-2 flex flex-wrap gap-1.5">
+            <span class="tag rounded bg-accent-soft text-accent px-1.5 py-0.5">985</span>
+            <span class="tag rounded bg-accent-soft text-accent px-1.5 py-0.5">211</span>
+            <span class="tag rounded bg-accent-soft text-accent px-1.5 py-0.5">双一流</span>
+          </div>
+        </div>
+      </div>
+      <p class="mt-4 text-sm text-ink/55 leading-relaxed">学科门类齐全,工科与农学、光学工程实力突出,招生规模位居全国前列。</p>
+      <div class="mt-5 grid grid-cols-3 gap-2 text-center border-t border-ink/8 pt-4">
+        <div><div class="font-serif font-bold text-lg">A+ ×11</div><div class="tag text-ink/40">学科评估</div></div>
+        <div><div class="font-serif font-bold text-lg">6,200</div><div class="tag text-ink/40">年招生</div></div>
+        <div><div class="font-serif font-bold text-lg text-accent">较高</div><div class="tag text-ink/40">竞争度</div></div>
+      </div>
+    </article>
+  </div>
+
+  <!-- 第二行:横向条目(换布局) -->
+  <div class="mt-5 grid md:grid-cols-2 gap-4">
+    <a href="#" class="reveal group flex items-center gap-4 rounded-2xl bg-white hairline card-soft p-4 lift">
+      <svg width="48" height="48" viewBox="0 0 56 56" class="rounded-full shrink-0">
+        <circle cx="28" cy="28" r="28" fill="#0F4C3A"/>
+        <text x="28" y="35" text-anchor="middle" fill="#fff" font-family="Noto Serif SC,serif" font-weight="900" font-size="17">复</text>
+      </svg>
+      <div class="min-w-0 flex-1">
+        <div class="flex items-center gap-2"><h3 class="font-serif font-bold">复旦大学</h3><span class="tag text-ink/40">上海</span></div>
+        <p class="text-xs text-ink/50 mt-0.5 truncate">文理医并重,新闻、经济、临床医学优势显著。</p>
+      </div>
+      <span class="text-ink/30 group-hover:text-accent group-hover:translate-x-1 transition">→</span>
+    </a>
+    <a href="#" class="reveal group flex items-center gap-4 rounded-2xl bg-white hairline card-soft p-4 lift">
+      <svg width="48" height="48" viewBox="0 0 56 56" class="rounded-full shrink-0">
+        <circle cx="28" cy="28" r="28" fill="#1B3A6B"/>
+        <text x="28" y="35" text-anchor="middle" fill="#fff" font-family="Noto Serif SC,serif" font-weight="900" font-size="17">交</text>
+      </svg>
+      <div class="min-w-0 flex-1">
+        <div class="flex items-center gap-2"><h3 class="font-serif font-bold">上海交通大学</h3><span class="tag text-ink/40">上海</span></div>
+        <p class="text-xs text-ink/50 mt-0.5 truncate">工科与医学双强,机械、船舶、电子信息口碑领先。</p>
+      </div>
+      <span class="text-ink/30 group-hover:text-accent group-hover:translate-x-1 transition">→</span>
+    </a>
+  </div>
+
+  <div class="reveal mt-8 text-center">
+    <a href="#" class="inline-flex items-center gap-2 rounded-full hairline bg-white px-6 py-3 text-sm hover:border-accent/40 hover:text-accent transition lift">
+      浏览全部 138 所院校 <span>→</span>
+    </a>
+  </div>
+</section>
+
+<!-- AI 问答 -->
+<section id="chat" class="mesh-bg border-y border-ink/8">
+  <div class="mx-auto max-w-6xl px-5 py-24 grid lg:grid-cols-12 gap-12 items-center">
+    <div class="reveal lg:col-span-5">
+      <span class="tag inline-flex items-center gap-2 rounded-full bg-white text-accent hairline px-3 py-1 font-medium">RAG 驱动 · 答案带来源</span>
+      <h2 class="mt-5 font-serif font-black text-3xl md:text-4xl tracking-tight leading-tight">不止于查表,<br />更能把数据讲明白。</h2>
+      <p class="mt-4 text-ink/55 leading-relaxed">能查表的走精确查询,模糊的问题交给检索增强的 AI。每条结论都附上对应院校、年份与数据出处,没有数据时如实说明,绝不编造。</p>
+      <ul class="mt-6 space-y-3 text-sm text-ink/65">
+        <li class="flex gap-3"><span class="text-accent">◆</span>跨年份趋势解读,自动对比同专业多所院校</li>
+        <li class="flex gap-3"><span class="text-accent">◆</span>结合你的本科背景与估分,给出冲稳保建议</li>
+        <li class="flex gap-3"><span class="text-accent">◆</span>每个数字可溯源,点击即可核对原始数据</li>
+      </ul>
+    </div>
+
+    <!-- 对话气泡 -->
+    <div class="reveal lg:col-span-7">
+      <div class="rounded-2.5xl bg-white hairline card-soft p-5 md:p-6 space-y-4">
+        <div class="flex justify-end">
+          <div class="max-w-[80%] rounded-2xl rounded-br-md bg-accent text-white text-sm px-4 py-3 leading-relaxed">
+            我本科双非,数学还行,想考计算机学硕,北邮和华科怎么选?
+          </div>
+        </div>
+        <div class="flex gap-3">
+          <span class="grid place-items-center w-8 h-8 rounded-full bg-ink text-white text-xs shrink-0 font-serif">研</span>
+          <div class="max-w-[85%] rounded-2xl rounded-bl-md bg-paper hairline text-sm px-4 py-3 leading-relaxed text-ink/80">
+            <p>两所都强,差异主要在竞争度与城市:</p>
+            <p class="mt-2">· <b>华中科技大学</b>:2024 计算机学硕复试线 <b>335</b>,报录比约 <b>9:1</b>,招生规模更大,容错higher。</p>
+            <p class="mt-1">· <b>北京邮电大学</b>:同年复试线 <b>340</b>,报录比约 <b>12:1</b>,地处北京、行业资源强,但竞争更激烈。</p>
+            <p class="mt-2 text-ink/55">双非背景建议优先华科求稳。需要我拉出近三年两校的分数线趋势对比吗?</p>
+            <div class="mt-3 flex flex-wrap gap-1.5">
+              <span class="tag rounded-full bg-accent-soft text-accent px-2 py-0.5">来源:研招网 2024</span>
+              <span class="tag rounded-full bg-accent-soft text-accent px-2 py-0.5">华科研究生院</span>
+              <span class="tag rounded-full bg-accent-soft text-accent px-2 py-0.5">北邮研究生院</span>
+            </div>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 rounded-xl bg-paper hairline p-2">
+          <input class="flex-1 bg-transparent outline-none text-sm placeholder:text-ink/35 px-2 py-1.5" placeholder="继续追问,例如「拉个趋势对比」" />
+          <button class="grid place-items-center w-9 h-9 rounded-lg bg-accent text-white hover:bg-accent-deep transition active:scale-95">↑</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 智能推荐 -->
+<section id="recommend" class="mx-auto max-w-6xl px-5 py-24">
+  <div class="reveal max-w-2xl">
+    <h2 class="font-serif font-black text-3xl md:text-4xl tracking-tight">填一次背景,推一批合适的院校</h2>
+    <p class="mt-3 text-ink/55 leading-relaxed">基于分数匹配度、报录比、地域偏好与学科评估综合打分,给出冲稳保三档建议,每条都讲清推荐理由。</p>
+  </div>
+
+  <div class="mt-10 grid lg:grid-cols-3 gap-5">
+    <div class="reveal rounded-2.5xl bg-ink text-white p-6 lift">
+      <div class="text-xs text-white/50 tag">第一步</div>
+      <h3 class="mt-2 font-serif font-bold text-xl">说说你的情况</h3>
+      <p class="mt-2 text-sm text-white/60 leading-relaxed">本科层次、目标专业、估分、想去的城市与冲稳保倾向。</p>
+      <div class="mt-4 flex flex-wrap gap-2">
+        <span class="tag rounded-full bg-white/10 px-3 py-1">双非</span>
+        <span class="tag rounded-full bg-white/10 px-3 py-1">计算机</span>
+        <span class="tag rounded-full bg-white/10 px-3 py-1">估分 350</span>
+        <span class="tag rounded-full bg-white/10 px-3 py-1">华东</span>
+      </div>
+    </div>
+    <div class="reveal rounded-2.5xl bg-white hairline card-soft p-6 lift">
+      <div class="text-xs text-accent tag">第二步</div>
+      <h3 class="mt-2 font-serif font-bold text-xl">综合打分排序</h3>
+      <p class="mt-2 text-sm text-ink/55 leading-relaxed">系统按多维权重为每所院校打分,并标出竞争风险。</p>
+      <div class="mt-4 space-y-2.5">
+        <div><div class="flex justify-between text-xs mb-1"><span>分数匹配</span><span class="text-accent">88</span></div><div class="h-1.5 rounded-full bg-accent-soft"><div class="h-full rounded-full bg-accent" style="width:88%"></div></div></div>
+        <div><div class="flex justify-between text-xs mb-1"><span>录取机会</span><span class="text-accent">72</span></div><div class="h-1.5 rounded-full bg-accent-soft"><div class="h-full rounded-full bg-accent" style="width:72%"></div></div></div>
+        <div><div class="flex justify-between text-xs mb-1"><span>地域契合</span><span class="text-accent">95</span></div><div class="h-1.5 rounded-full bg-accent-soft"><div class="h-full rounded-full bg-accent" style="width:95%"></div></div></div>
+      </div>
+    </div>
+    <div class="reveal rounded-2.5xl bg-white hairline card-soft p-6 lift">
+      <div class="text-xs text-accent tag">第三步</div>
+      <h3 class="mt-2 font-serif font-bold text-xl">拿到带理由的清单</h3>
+      <div class="mt-4 space-y-2.5">
+        <div class="flex items-center gap-3 rounded-xl bg-paper hairline p-2.5">
+          <svg width="34" height="34" viewBox="0 0 56 56" class="rounded-full shrink-0"><circle cx="28" cy="28" r="28" fill="#94070A"/><text x="28" y="36" text-anchor="middle" fill="#fff" font-family="Noto Serif SC,serif" font-weight="900" font-size="20">东</text></svg>
+          <div class="flex-1 min-w-0"><div class="text-sm font-medium">东南大学</div><div class="tag text-ink/45">分数贴合 · 推荐冲刺</div></div>
+          <span class="tag rounded-full bg-red-50 text-red-700 px-2 py-0.5">冲</span>
+        </div>
+        <div class="flex items-center gap-3 rounded-xl bg-paper hairline p-2.5">
+          <svg width="34" height="34" viewBox="0 0 56 56" class="rounded-full shrink-0"><circle cx="28" cy="28" r="28" fill="#0F4C3A"/><text x="28" y="36" text-anchor="middle" fill="#fff" font-family="Noto Serif SC,serif" font-weight="900" font-size="20">南</text></svg>
+          <div class="flex-1 min-w-0"><div class="text-sm font-medium">南京理工大学</div><div class="tag text-ink/45">报录比友好 · 较稳</div></div>
+          <span class="tag rounded-full bg-emerald-50 text-emerald-700 px-2 py-0.5">稳</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="reveal mt-10 rounded-2.5xl bg-accent text-white p-8 md:p-10 flex flex-col md:flex-row items-center justify-between gap-6 overflow-hidden relative">
+    <div class="relative z-10">
+      <h3 class="font-serif font-black text-2xl md:text-3xl">现在就开始你的择校</h3>
+      <p class="mt-2 text-white/70 text-sm">免费查询全部院校数据,AI 问答与推荐无需付费。</p>
+    </div>
+    <a href="#" class="relative z-10 group flex items-center gap-2 rounded-full bg-white text-accent pl-6 pr-2 py-2.5 font-medium active:scale-[0.98] transition shrink-0">
+      免费开始 <span class="grid place-items-center w-8 h-8 rounded-full bg-accent text-white group-hover:translate-x-0.5 transition">→</span>
+    </a>
+    <div class="absolute -right-10 -top-10 w-56 h-56 rounded-full bg-white/10"></div>
+    <div class="absolute right-20 -bottom-16 w-40 h-40 rounded-full bg-white/5"></div>
+  </div>
+</section>
+
+<!-- 页脚(由 theme.js 注入) -->
+<div data-shared="footer"></div>
+
+</body>
+</html>

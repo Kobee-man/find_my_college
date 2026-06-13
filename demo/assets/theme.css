@@ -1,0 +1,84 @@
+/* ============================================================
+   研径 · 考研择校知识库 — 共享主题样式
+   所有页面统一引用本文件,保证视觉一致性。
+   配色锁定:站点主色 = 学术靛蓝 accent;校徽各用品牌色。
+   ============================================================ */
+
+/* —— 字体 —— */
+html { scroll-behavior: smooth; }
+body {
+  background: #FBFAF7;
+  color: #1B1A17;
+  font-family: "Noto Sans SC", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* —— 颜色变量(CSS 侧,JS 配置 tailwind 时同步) —— */
+:root {
+  --ink: #1B1A17;
+  --paper: #FBFAF7;
+  --accent: #2B4C8C;
+  --accent-soft: #EAF0F9;
+  --accent-deep: #1E3666;
+  --line: rgba(27, 26, 23, 0.08);
+}
+
+/* —— 背景:柔和 mesh + 极淡光晕,避免大白板 —— */
+.mesh-bg {
+  background:
+    radial-gradient(60rem 40rem at 80% -10%, rgba(43, 76, 140, 0.10), transparent 60%),
+    radial-gradient(50rem 35rem at -10% 20%, rgba(193, 108, 44, 0.08), transparent 55%),
+    linear-gradient(#FBFAF7, #F4F2EC);
+}
+
+/* —— 线条 / 卡片 —— */
+.hairline { border: 1px solid var(--line); }
+.card-soft {
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.6) inset,
+    0 18px 40px -28px rgba(27, 26, 23, 0.25);
+}
+.crest-ring {
+  box-shadow:
+    0 0 0 1px rgba(27, 26, 23, 0.06),
+    0 10px 24px -12px rgba(27, 26, 23, 0.4);
+}
+
+/* —— 悬浮上抬 —— */
+.lift {
+  transition:
+    transform .5s cubic-bezier(.32, .72, 0, 1),
+    box-shadow .5s cubic-bezier(.32, .72, 0, 1);
+}
+.lift:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 24px 50px -24px rgba(27, 26, 23, 0.22);
+}
+
+/* —— 入场动画 —— */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  filter: blur(6px);
+  transition:
+    opacity .8s cubic-bezier(.16, 1, .3, 1),
+    transform .8s cubic-bezier(.16, 1, .3, 1),
+    filter .8s;
+}
+.reveal.in { opacity: 1; transform: none; filter: none; }
+
+/* —— 标签微排版 —— */
+.tag { font-size: 11px; letter-spacing: .04em; }
+
+/* —— 全局颗粒噪点(固定层,不随滚动重绘) —— */
+.grain {
+  position: fixed; inset: 0; z-index: 60; pointer-events: none; opacity: .025;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* —— 无障碍:尊重 reduced-motion —— */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; filter: none; transition: none; }
+  .lift { transition: none; }
+}

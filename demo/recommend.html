@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>智能推荐 · 研径</title>
+<meta name="description" content="填写本科背景与估分,获取冲稳保三档院校推荐。" />
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="assets/theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/theme.css" />
+</head>
+<body class="font-sans">
+<div class="grain"></div>
+<div data-shared="nav"></div>
+
+<section class="mesh-bg pt-28 pb-10 border-b border-ink/8">
+  <div class="mx-auto max-w-6xl px-5">
+    <h1 class="font-serif font-black text-3xl tracking-tight">智能推荐</h1>
+    <p class="mt-2 text-ink/50 text-sm">基于分数匹配、报录比、地域偏好与学科评估综合打分,给出冲稳保三档建议。</p>
+  </div>
+</section>
+
+<section class="mx-auto max-w-6xl px-5 py-12 grid lg:grid-cols-12 gap-8">
+  <!-- 左:表单 -->
+  <div class="lg:col-span-4">
+    <div class="lg:sticky lg:top-24 rounded-2.5xl bg-white hairline card-soft p-6">
+      <h2 class="font-serif font-bold text-xl">你的情况</h2>
+      <div class="mt-5 space-y-5">
+        <div>
+          <label class="tag text-ink/50 block mb-2">本科层次</label>
+          <div class="grid grid-cols-3 gap-1.5">
+            <button class="tag rounded-lg hairline py-2 hover:border-accent/40 transition">985/211</button>
+            <button class="tag rounded-lg bg-accent text-white py-2">双非一本</button>
+            <button class="tag rounded-lg hairline py-2 hover:border-accent/40 transition">二本</button>
+          </div>
+        </div>
+        <div>
+          <label class="tag text-ink/50 block mb-2">目标专业</label>
+          <select class="w-full hairline bg-paper rounded-lg text-sm px-3 py-2.5 outline-none">
+            <option>计算机科学与技术(学硕)</option><option>软件工程(专硕)</option><option>应用统计</option>
+          </select>
+        </div>
+        <div>
+          <label class="tag text-ink/50 block mb-2">预估总分 <span class="text-accent font-bold">350</span></label>
+          <input type="range" min="270" max="420" value="350" class="w-full accent-accent" />
+          <div class="flex justify-between tag text-ink/35 mt-1"><span>270</span><span>420</span></div>
+        </div>
+        <div>
+          <label class="tag text-ink/50 block mb-2">意向地区</label>
+          <div class="flex flex-wrap gap-1.5">
+            <button class="tag rounded-full bg-accent text-white px-3 py-1">华东</button>
+            <button class="tag rounded-full hairline px-3 py-1 hover:border-accent/40 transition">华北</button>
+            <button class="tag rounded-full hairline px-3 py-1 hover:border-accent/40 transition">华南</button>
+            <button class="tag rounded-full hairline px-3 py-1 hover:border-accent/40 transition">不限</button>
+          </div>
+        </div>
+        <button class="w-full rounded-xl bg-ink text-white py-3 text-sm hover:bg-black transition active:scale-[0.99]">生成推荐</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 右:结果三档 -->
+  <div class="lg:col-span-8 space-y-8">
+    <!-- 冲 -->
+    <div class="reveal">
+      <div class="flex items-center gap-2 mb-3">
+        <span class="grid place-items-center w-7 h-7 rounded-full bg-red-100 text-red-700 tag font-bold">冲</span>
+        <h3 class="font-serif font-bold text-lg">冲刺院校</h3>
+        <span class="tag text-ink/40">分数略高于你的估分,有挑战</span>
+      </div>
+      <div class="grid md:grid-cols-2 gap-3" data-band="冲"></div>
+    </div>
+    <!-- 稳 -->
+    <div class="reveal">
+      <div class="flex items-center gap-2 mb-3">
+        <span class="grid place-items-center w-7 h-7 rounded-full bg-emerald-100 text-emerald-700 tag font-bold">稳</span>
+        <h3 class="font-serif font-bold text-lg">稳妥院校</h3>
+        <span class="tag text-ink/40">分数匹配度高,录取机会较大</span>
+      </div>
+      <div class="grid md:grid-cols-2 gap-3" data-band="稳"></div>
+    </div>
+    <!-- 保 -->
+    <div class="reveal">
+      <div class="flex items-center gap-2 mb-3">
+        <span class="grid place-items-center w-7 h-7 rounded-full bg-accent-soft text-accent tag font-bold">保</span>
+        <h3 class="font-serif font-bold text-lg">保底院校</h3>
+        <span class="tag text-ink/40">分数有富余,稳妥兜底</span>
+      </div>
+      <div class="grid md:grid-cols-2 gap-3" data-band="保"></div>
+    </div>
+  </div>
+</section>
+
+<script>
+  var rec = {
+    '冲': [
+      ['#1B3A6B','交','上海交通大学','上海',92,'报录比偏高,但你的数学优势可补'],
+      ['#003F88','浙','浙江大学','杭州',88,'专业实力强,分数线逐年上升'],
+    ],
+    '稳': [
+      ['#0E5E3E','华','华中科技大学','武汉',95,'分数贴合,招生规模大,容错高'],
+      ['#7A1F2B','东','东南大学','南京',90,'地处华东,学科评估 A-,机会大'],
+    ],
+    '保': [
+      ['#5A3E8C','南','南京理工大学','南京',86,'报录比友好,稳妥保底'],
+      ['#A8501E','合','合肥工业大学','合肥',82,'分数富余充足,录取概率高'],
+    ],
+  };
+  Object.keys(rec).forEach(function(band){
+    var host = document.querySelector('[data-band="'+band+'"]');
+    host.innerHTML = rec[band].map(function(s){
+      return '<a href="university.html" class="group rounded-2xl bg-white hairline card-soft p-4 lift block">'+
+        '<div class="flex items-center gap-3">'+crest(s[0],s[1],46)+
+          '<div class="flex-1 min-w-0"><div class="font-serif font-bold">'+s[2]+'</div><div class="tag text-ink/40">'+s[3]+'</div></div>'+
+          '<div class="text-right"><div class="font-serif font-bold text-accent text-lg">'+s[4]+'</div><div class="tag text-ink/35">匹配分</div></div>'+
+        '</div>'+
+        '<p class="mt-3 text-xs text-ink/55 leading-relaxed border-t border-ink/8 pt-3">'+s[5]+'</p></a>';
+    }).join('');
+  });
+  document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+</script>
+
+<div data-shared="footer"></div>
+</body>
+</html>
