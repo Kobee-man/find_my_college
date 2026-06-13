@@ -1,11 +1,9 @@
-"use client";
-
 import Link from "next/link";
 import Crest from "@/components/Crest";
-import { DB } from "@/lib/data";
+import { api } from "@/lib/api";
 
-export default function SearchPage() {
-  const results = DB.universities();
+export default async function SearchPage() {
+  const results = await api.universities({ size: 50 });
 
   return (
     <main>

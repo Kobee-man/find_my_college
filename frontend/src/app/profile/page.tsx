@@ -1,7 +1,8 @@
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import Crest from "@/components/Crest";
-import { DB } from "@/lib/data";
+import ProfileHeader from "@/components/ProfileHeader";
+import { api } from "@/lib/api";
 
 const PROFILE = [
   ["本科层次", "双非一本"], ["本科专业", "软件工程"], ["目标专业", "计算机(学硕)"],
@@ -14,22 +15,13 @@ const HISTORY = [
   ["双非背景考 985 计算机现实吗", "1 周前"],
 ];
 
-export default function ProfilePage() {
-  const favs = DB.universities().slice(0, 3);
+export default async function ProfilePage() {
+  const favs = (await api.universities({ size: 3 })).slice(0, 3);
 
   return (
     <main>
       <section className="mesh-bg pt-28 pb-10 border-b border-ink/8">
-        <div className="mx-auto max-w-6xl px-5 flex flex-col sm:flex-row sm:items-center gap-5">
-          <div className="crest-ring rounded-full">
-            <div className="grid place-items-center w-20 h-20 rounded-full bg-accent text-white font-serif font-black text-3xl">林</div>
-          </div>
-          <div className="flex-1">
-            <h1 className="font-serif font-black text-3xl tracking-tight">林知遥</h1>
-            <p className="mt-1 text-sm text-ink/50">考研年份 2027 · 加入于 2026 年 6 月</p>
-          </div>
-          <Link href="/login" className="rounded-full hairline bg-white text-sm px-5 py-2.5 hover:border-accent/40 hover:text-accent transition self-start">退出登录</Link>
-        </div>
+        <ProfileHeader />
       </section>
 
       <section className="mx-auto max-w-6xl px-5 py-12 grid lg:grid-cols-12 gap-8">

@@ -2,6 +2,8 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { getToken, clearToken, AUTH_EVENT } from "@/lib/auth";
 
 const NAV = [
   { href: "/search", label: "院校库" },
@@ -12,6 +14,8 @@ const NAV = [
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
+  const [loggedIn, setLoggedIn] = useState(false);
+  const router = useRouter();
 
   // 打开移动菜单时锁定 body 滚动
   useEffect(() => {
@@ -20,6 +24,24 @@ export default function Navbar() {
       document.body.style.overflow = "";
     };
   }, [open]);
+
+  // 读登录态 + 订阅变化(登录/退出/跨标签页都即时反映)
+  useEffect(() => {
+    const sync = () => setLoggedIn(!!getToken());
+    sync();
+    window.addEventListener(AUTH_EVENT, sync);
+    window.addEventListener("storage", sync);
+    return () => {
+      window.removeEventListener(AUTH_EVENT, sync);
+      window.removeEventListener("storage", sync);
+    };
+  }, []);
+
+  function logout() {
+    clearToken();
+    setOpen(false);
+    router.push("/");
+  }
 
   return (
     <>
@@ -44,12 +66,29 @@ export default function Navbar() {
           </div>
 
           <div className="flex items-center gap-2">
-            <Link
-              href="/login"
-              className="hidden md:inline text-sm text-ink/60 hover:text-accent transition px-2"
-            >
-              登录
-            </Link>
+            {loggedIn ? (
+              <>
+                <Link
+                  href="/profile"
+                  className="hidden md:inline text-sm text-ink/60 hover:text-accent transition px-2"
+                >
+                  个人中心
+                </Link>
+                <button
+                  onClick={logout}
+                  className="hidden md:inline text-sm text-ink/40 hover:text-accent transition px-2"
+                >
+                  退出
+                </button>
+              </>
+            ) : (
+              <Link
+                href="/login"
+                className="hidden md:inline text-sm text-ink/60 hover:text-accent transition px-2"
+              >
+                登录
+              </Link>
+            )}
             <Link
               href="/#chat"
               className="hidden md:flex group items-center gap-2 rounded-full bg-ink text-white pl-4 pr-1.5 py-1.5 text-sm active:scale-[0.98] transition"
@@ -86,7 +125,7 @@ export default function Navbar() {
           open ? "flex opacity-100" : "hidden opacity-0"
         }`}
       >
-        {[...NAV, { href: "/login", label: "登录 / 注册" }].map((n, i) => (
+        {[...NAV, loggedIn ? { href: "/profile", label: "个人中心" } : { href: "/login", label: "登录 / 注册" }].map((n, i) => (
           <Link
             key={n.href}
             href={n.href}
@@ -102,6 +141,20 @@ export default function Navbar() {
             {n.label}
           </Link>
         ))}
+        {loggedIn && (
+          <button
+            onClick={logout}
+            className="block text-left text-3xl font-serif font-bold py-3 text-ink/40"
+            style={{
+              transition: "opacity .4s ease, transform .4s ease",
+              transitionDelay: open ? `${0.08 + (NAV.length + 1) * 0.06}s` : "0s",
+              opacity: open ? 1 : 0,
+              transform: open ? "none" : "translateY(16px)",
+            }}
+          >
+            退出登录
+          </button>
+        )}
       </div>
     </>
   );

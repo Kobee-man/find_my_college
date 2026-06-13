@@ -3,17 +3,22 @@ import { notFound } from "next/navigation";
 import Reveal from "@/components/Reveal";
 import Crest from "@/components/Crest";
 import ScoreChart from "@/components/ScoreChart";
-import { DB } from "@/lib/data";
+import { api } from "@/lib/api";
 
 export default async function UniversityPage(props: PageProps<"/university/[id]">) {
   const { id } = await props.params;
-  const u = DB.university(Number(id));
+  const uid = Number(id);
+  const u = await api.university(uid);
   if (!u) notFound();
 
-  const trend = DB.scoreTrend(u.id);
-  const offerings = DB.offerings(u.id);
-  const assessment = DB.assessment(u.id);
-  const similar = DB.universities().filter((x) => x.id !== u.id).slice(0, 3);
+  // 并行拉取详情页所需数据
+  const [admissions, assessment, similar] = await Promise.all([
+    api.admissions(uid),
+    api.assessment(uid),
+    api.similar(uid, 3),
+  ]);
+  const trend = admissions.trend;
+  const offerings = admissions.offerings;
 
   return (
     <main>

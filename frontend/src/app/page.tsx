@@ -1,13 +1,14 @@
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import Crest from "@/components/Crest";
-import { DB } from "@/lib/data";
+import { api } from "@/lib/api";
 import ChatSection from "@/components/home/ChatSection";
 import RecommendSection from "@/components/home/RecommendSection";
 
-export default function Home() {
-  const top3 = DB.universities().slice(0, 3);
-  const row2 = DB.universities().slice(3, 5);
+export default async function Home() {
+  const all = await api.universities({ size: 5 });
+  const top3 = all.slice(0, 3);
+  const row2 = all.slice(3, 5);
 
   return (
     <main>
