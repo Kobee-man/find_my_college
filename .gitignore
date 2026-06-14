@@ -6,6 +6,13 @@ target/
 build/
 dist/
 
+# —— Python / 爬虫 ——
+.venv/
+venv/
+__pycache__/
+*.pyc
+crawler/_tmp/
+
 # —— 环境变量 / 密钥 ——
 .env
 .env.local
