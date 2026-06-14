@@ -62,6 +62,53 @@ public class UniversityService {
                 .toList();
     }
 
+    /** 按专业反查学校:学科名模糊 + 可选层次,按评估等级降序。 */
+    public List<DisciplineSchoolDto> searchByDiscipline(String name, String tag) {
+        if (name == null || name.isBlank()) {
+            return List.of();
+        }
+        return assessmentRepo.searchSchoolsByDiscipline(name, blankToNull(tag)).stream()
+                .map(this::toDisciplineSchoolDto)
+                .toList();
+    }
+
+    /** 去重学科名列表(供前端联想)。 */
+    public List<String> disciplineNames() {
+        return assessmentRepo.distinctDisciplineNames();
+    }
+
+    @SuppressWarnings("unchecked")
+    private DisciplineSchoolDto toDisciplineSchoolDto(Object[] r) {
+        // 列序对齐 Repository 查询:id,name,short_name,crest_color,city,region,level_tags,discipline_name,grade,round
+        List<String> tags = toStringList(r[6]);
+        return new DisciplineSchoolDto(
+                ((Number) r[0]).longValue(),
+                (String) r[1], (String) r[2], (String) r[3],
+                (String) r[4], (String) r[5], tags,
+                (String) r[7], (String) r[8], (String) r[9]);
+    }
+
+    /** PG varchar[] 经 JDBC 可能是 java.sql.Array / String[] / String,统一成 List。 */
+    private List<String> toStringList(Object arr) {
+        if (arr == null) return List.of();
+        try {
+            if (arr instanceof java.sql.Array a) {
+                Object inner = a.getArray();
+                if (inner instanceof Object[] objs) {
+                    return java.util.Arrays.stream(objs).map(String::valueOf).toList();
+                }
+            }
+            if (arr instanceof Object[] objs) {
+                return java.util.Arrays.stream(objs).map(String::valueOf).toList();
+            }
+            // 兜底:形如 {985,211} 的字符串
+            String s = arr.toString().replaceAll("[{}]", "");
+            return s.isBlank() ? List.of() : List.of(s.split(","));
+        } catch (Exception e) {
+            return List.of();
+        }
+    }
+
     // —— 内部:把院校实体补上计算机派生指标后转 DTO ——
     private UniversityDto toDtoWithDerived(University u) {
         AdmissionData latest = admissionRepo.findLatest(u.getId(), CS_MAJOR_ID);

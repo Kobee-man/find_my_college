@@ -40,6 +40,10 @@ public class SecurityConfig {
                         .requestMatchers("/api/auth/**").permitAll()
                         // 公开:院校相关查询(GET)
                         .requestMatchers(HttpMethod.GET, "/api/universities/**", "/api/compare/**").permitAll()
+                        // 公开:学科 / 按专业搜学校(GET)
+                        .requestMatchers(HttpMethod.GET, "/api/disciplines/**", "/api/disciplines").permitAll()
+                        // 公开:国家线(GET)
+                        .requestMatchers(HttpMethod.GET, "/api/national-lines", "/api/national-lines/**").permitAll()
                         // 公开:Swagger 文档
                         .requestMatchers("/swagger-ui/**", "/v3/api-docs/**", "/swagger-ui.html").permitAll()
                         // 管理接口需 ADMIN
