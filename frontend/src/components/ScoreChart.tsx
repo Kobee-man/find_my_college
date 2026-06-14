@@ -3,6 +3,14 @@ import type { ScorePoint } from "@/lib/data";
 /* 复试线趋势折线图(SVG)。根据数据点动态计算坐标。 */
 export default function ScoreChart({ data }: { data: ScorePoint[] }) {
   const W = 600, H = 240, padX = 70, padTop = 40, padBottom = 40;
+  // 空数据守卫:新采集院校可能暂无趋势,占位提示而非崩溃
+  if (!data || data.length === 0) {
+    return (
+      <div className="w-full h-56 grid place-items-center text-sm text-ink/40">
+        暂无复试线趋势数据
+      </div>
+    );
+  }
   const lines = data.map((d) => d.line);
   const min = Math.min(...lines) - 10;
   const max = Math.max(...lines) + 10;

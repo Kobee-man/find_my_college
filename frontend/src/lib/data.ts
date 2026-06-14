@@ -20,7 +20,7 @@ export type University = {
   csGrade: string; // 计算机学科评估
   csRatio: string; // 报录比
   csLine: number; // 复试线
-  enroll: number; // 年招生
+  enroll: number | null; // 年招生(新采集院校可能缺,为 null)
   premium: string; // 竞争度
   intro: string;
 };

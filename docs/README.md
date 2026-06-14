@@ -22,6 +22,8 @@
 | [07-backend-api.md](./07-backend-api.md) | Spring Boot API 设计 |
 | [08-deployment.md](./08-deployment.md) | 部署方案 |
 | [09-api-contract.md](./09-api-contract.md) | **API 契约(前端冻结版)** — 后端开发对齐基准 |
+| [10-manual-import.md](./10-manual-import.md) | **人工录入指南** — 复试线/报录比 CSV 录入流程 |
+| [11-tooling.md](./11-tooling.md) | **采集工具与方法总结** — 反爬应对/PDF解析/多源仲裁实战 |
 
 ## 三层推进路线
 

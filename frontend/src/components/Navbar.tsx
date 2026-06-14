@@ -7,6 +7,7 @@ import { getToken, clearToken, AUTH_EVENT } from "@/lib/auth";
 
 const NAV = [
   { href: "/search", label: "院校库" },
+  { href: "/major-search", label: "按专业搜" },
   { href: "/compare", label: "专业对比" },
   { href: "/#chat", label: "AI 问答" },
   { href: "/recommend", label: "智能推荐" },

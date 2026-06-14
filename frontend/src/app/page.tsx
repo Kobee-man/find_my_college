@@ -101,7 +101,7 @@ export default async function Home() {
               <p className="mt-4 text-sm text-ink/55 leading-relaxed">{u.intro}</p>
               <div className="mt-5 grid grid-cols-3 gap-2 text-center border-t border-ink/8 pt-4">
                 <div><div className="font-serif font-bold text-lg">{u.csGrade}</div><div className="tag text-ink/40">计算机评估</div></div>
-                <div><div className="font-serif font-bold text-lg">{u.enroll.toLocaleString()}</div><div className="tag text-ink/40">年招生</div></div>
+                <div><div className="font-serif font-bold text-lg">{u.enroll != null ? u.enroll.toLocaleString() : "—"}</div><div className="tag text-ink/40">年招生</div></div>
                 <div><div className="font-serif font-bold text-lg text-accent">{u.premium}</div><div className="tag text-ink/40">竞争度</div></div>
               </div>
             </Reveal>
