@@ -1,0 +1,14 @@
+# 研径 RAG 服务 · 依赖
+# 本地 Ollama 同时供 embedding(qwen3_embedding)与 LLM(qwen3.5:4b),零外部 API
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+httpx==0.28.1            # 调 Ollama /api/embed 与 /api/chat(流式)
+psycopg2-binary==2.9.10  # 与后端/爬虫同库 kaoyan(pgvector)
+pydantic==2.10.4         # 请求/响应模型
+python-dotenv==1.0.1     # 复用 crawler 的 DB 连接配置风格
+
+# —— 文档解析(管理员上传 PDF/Word/Excel → 切块入知识库)——
+python-multipart==0.0.20 # FastAPI 文件上传(multipart/form-data)
+pdfplumber==0.11.4       # PDF 文本 + 表格提取
+python-docx==1.1.2       # Word (.docx)
+openpyxl==3.1.5          # Excel (.xlsx)
