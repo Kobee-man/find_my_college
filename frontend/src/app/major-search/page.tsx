@@ -14,9 +14,9 @@ export default async function MajorSearchPage(props: PageProps<"/major-search">)
   const sp = await props.searchParams;
   const name = typeof sp.name === "string" ? sp.name : "";
 
-  // 仅 211(本期范围);学科联想列表
+  // 全部双一流(网站减负后库内即双一流);学科联想列表
   const [schools, disciplines] = await Promise.all([
-    name ? api.disciplineSearch(name, "211") : Promise.resolve([]),
+    name ? api.disciplineSearch(name, "双一流") : Promise.resolve([]),
     api.disciplines().catch(() => [] as string[]),
   ]);
 
@@ -26,7 +26,7 @@ export default async function MajorSearchPage(props: PageProps<"/major-search">)
         <div className="mx-auto max-w-6xl px-5">
           <h1 className="font-serif font-black text-3xl tracking-tight">按专业搜学校</h1>
           <p className="mt-2 text-ink/50 text-sm">
-            输入专业,看哪些 211 院校开设该学科 · 按教育部第四轮学科评估等级排序
+            输入专业,看哪些双一流院校开设该学科 · 按教育部第四轮学科评估等级排序
           </p>
           <MajorSearchBar initial={name} suggestions={disciplines} />
         </div>
@@ -52,7 +52,7 @@ export default async function MajorSearchPage(props: PageProps<"/major-search">)
         ) : (
           <>
             <p className="text-sm text-ink/50 mb-4">
-              「{name}」共 <b className="text-ink">{schools.length}</b> 所 211 院校开设(按评估等级)
+              「{name}」共 <b className="text-ink">{schools.length}</b> 所双一流院校开设(按评估等级)
             </p>
             <div className="space-y-3">
               {schools.map((s) => (
