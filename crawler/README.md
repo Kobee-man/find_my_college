@@ -60,8 +60,9 @@
 - 数据源(权威):教育部《全国高校学科评估结果》官方 PDF(2017 第四轮,113 页全学科)。
 - 解析:pdfplumber **按列裁切**(每页左右双列)+ 标题全宽提取(避免"…与技术"截断)+
   等级承上逻辑。学校代码精确匹配 `university.code`。
-- 落地 `discipline_assessment`(复用 V1 表):全量 5112 条 → **仅保留 211 的 2668 条**入库,
-  覆盖 95 个学科。非 211 / 库中无代码的过滤,等级白名单校验。
+- 落地 `discipline_assessment`(复用 V1 表):网站减负后库内即全部双一流,
+  **保留全部双一流**(985⊂211⊂双一流),覆盖 985/双一流院校缺失的一级学科评估。
+  库中无代码的过滤,等级白名单校验。
 - 修正:种子北大计算机评估由演示值 A 更新为官方 A+(以 PDF 权威值为准)。
 - 后端 `GET /api/disciplines/search?name=&tag=211` 按评估等级降序反查;
   `GET /api/disciplines` 学科名列表。前端 `/major-search` 页支持专业联想搜索。
@@ -77,6 +78,19 @@
   说明国家线≠校线、院校线通常更高),2022-2023 机构待核验值不混展。
 - 前端打磨:详情页趋势/专业表空态、enroll 等空字段统一显示"—",去除虚假文案。
 
+**第七批:网站减负 —— 仅保留双一流** —— 本站定位「双一流择校」,研招网全量入库的
+约 939 所中,非双一流约 790 所拖慢查询、稀释体验。
+
+- `scripts/prune_non_shuangyiliu.py`:按 `level_tags` 与 {985,211,双一流} 有交集即保留,
+  **物理删除**其余院校及其关联数据(user_favorite / discipline_assessment /
+  offering 及其 admission_data·admission_candidate·exam_requirements)。
+  外键无 CASCADE,按依赖顺序 child→parent 删除;事务化,`--dry` 先对账。**不可逆**,建议先备份。
+- 减负后 `crawl_discipline_eval.py` 过滤放宽为「保留全部双一流」(原仅 211),
+  补齐纯 985/双一流(非 211)院校的一级学科评估;前端 `/major-search` 文案同步为「双一流院校」。
+- 分数线源:`crawl_admissions.py` 新增研招网官方源适配器骨架(思路挪用 MIT 项目
+  `Hthing/yzw` 的 scrapy 研招网专业目录解析),按现有 `(offering,year,values)` 契约接入
+  既有仲裁链路,**需本地联网填充实抓**(研招网反爬强,当前环境受限)。
+
 ## 脚本
 
 ```bash
@@ -91,6 +105,8 @@ python -m scripts.crawl_national_line --dry  # 国家线解析(只打印)
 python -m scripts.crawl_national_line        # 国家线采集+仲裁入库
 python -m scripts.import_admissions --dry    # 录取数据(复试线/报录比)CSV 录入预览
 python -m scripts.import_admissions          # 按 data/admissions_seed.csv 录入
+python -m scripts.prune_non_shuangyiliu --dry # 减负对账(只打印待删行数,不写库)
+python -m scripts.prune_non_shuangyiliu       # 实删非双一流院校(不可逆,先 --dry)
 ```
 
 ## 落地流程(对齐设计文档)

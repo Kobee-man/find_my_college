@@ -18,6 +18,15 @@ crawler/_tmp/
 .env.local
 .env*.local
 
+# —— 开发文档(仅保留根 README,不上传设计/规划文档)——
+docs/
+.agents/
+# —— 个人文档(简历/理解用,不上传)——
+PROJECT_OVERVIEW.local.md
+*.local.md
+# —— 开发交接文档(不上传)——
+**/HANDOFF.md
+
 # —— IDE / Agent 会话数据 ——
 .claude/
 .idea/
