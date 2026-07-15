@@ -3,6 +3,7 @@ package com.kaoyan.backend.config;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
+import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
 import org.springframework.security.config.http.SessionCreationPolicy;
@@ -22,6 +23,7 @@ import lombok.RequiredArgsConstructor;
  * - JwtAuthFilter 在用户名密码过滤器前执行,负责解析 token
  */
 @Configuration
+@EnableMethodSecurity   // 开启方法级 @PreAuthorize(管理员接口纵深防御)
 @RequiredArgsConstructor
 public class SecurityConfig {
 
@@ -44,6 +46,8 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.GET, "/api/disciplines/**", "/api/disciplines").permitAll()
                         // 公开:国家线(GET)
                         .requestMatchers(HttpMethod.GET, "/api/national-lines", "/api/national-lines/**").permitAll()
+                        // 公开:RAG 流式问答(联调阶段先公开,后续加登录/限流)
+                        .requestMatchers(HttpMethod.POST, "/api/chat").permitAll()
                         // 公开:Swagger 文档
                         .requestMatchers("/swagger-ui/**", "/v3/api-docs/**", "/swagger-ui.html").permitAll()
                         // 管理接口需 ADMIN

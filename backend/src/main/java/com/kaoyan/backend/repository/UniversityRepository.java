@@ -39,4 +39,7 @@ public interface UniversityRepository extends JpaRepository<University, Long> {
 
     /** 相近院校:同地区、排除自身 */
     List<University> findByRegionAndIdNot(String region, Long id, Pageable pageable);
+
+    /** 按院校代码定位(管理员录入时校验代码存在) */
+    java.util.Optional<University> findByCode(String code);
 }
