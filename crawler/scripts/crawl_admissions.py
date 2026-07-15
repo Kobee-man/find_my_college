@@ -50,13 +50,34 @@ def demo_forum(conn):
                        "applied_count": parse_count("610")})]
 
 
+def yzw_official(conn):
+    """研招网(yz.chsi.com.cn)官方招生计划/复试线源 · 接入骨架。
+
+    思路挪用(MIT):Hthing/yzw —— scrapy 遍历研招网专业目录列表页→详情页,
+    抽取 招生单位/院系/专业/研究方向/拟招人数 等字段。本函数按本项目
+    (offering_id, year, values) 契约产出候选,交由既有仲裁链路决出正式值。
+
+    ★ 需本地联网运行(当前环境到 yz.chsi.com.cn 受限;研招网反爬强,
+      设计文档约定"遇强验证转人工"),故此处仅留字段映射骨架,不含实抓。
+    映射:院校代码→university.code→university_id→按 (major,college) 定位 offering_id;
+         拟招人数→plan_count、复试线→score_line_total,均过 clean.py 校验。
+
+    实抓接入后返回形如:
+      [(offering_id, year, {"plan_count": parse_count(x),
+                            "score_line_total": parse_score_line(y)}), ...]
+    """
+    # TODO(本地联网): 用 requests/scrapy 拉取研招网专业目录,解析后按上述映射产出候选。
+    return []
+
+
 # 源注册表:(显示名, source_type, 适配器函数)
 # source_type 决定权重(source_weights.py)。真实源接入后追加于此。
 SOURCE_ADAPTERS = [
     ("【演示】官网", "official", demo_official),
     ("【演示】论坛", "forum", demo_forum),
-    # TODO 真实源,例如:
-    # ("XX研究生院", "official", parse_xx_official),
+    # 研招网官方源:骨架已接入(当前返回空,需本地联网填充实抓)。
+    ("研招网", "official", yzw_official),
+    # TODO 其它真实源,例如:
     # ("某考研机构",  "agency",   parse_xx_agency),
 ]
 

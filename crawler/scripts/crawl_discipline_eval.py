@@ -3,7 +3,8 @@
 数据源(权威):教育部《全国高校学科评估结果》PDF(2017,第四轮),113 页全学科。
   http://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/201712/P020171228506450281540.pdf
 
-支撑"按专业搜学校":学科 → 开设学校 + 评估等级。本批按用户要求**仅保留 211**。
+支撑"按专业搜学校":学科 → 开设学校 + 评估等级。网站减负后库内即全部双一流,
+本批**保留全部双一流**(985⊂211⊂双一流),覆盖 985/双一流院校缺失的一级学科评估。
 
 解析要点:
   - 每页左右双列,必须按 x 坐标裁切分列(crop),否则左右列混行。
@@ -12,7 +13,7 @@
 
 用法:
   python -m scripts.crawl_discipline_eval --dry   # 解析统计,不写库
-  python -m scripts.crawl_discipline_eval         # 写库(仅 211)
+  python -m scripts.crawl_discipline_eval         # 写库(全部双一流)
 """
 import argparse
 import os
@@ -117,7 +118,7 @@ def run(dry):
                               f"第四轮学科评估 PDF,{len(records)} 条")
 
         stats = {"insert": 0, "update": 0, "skip_no_univ": 0,
-                 "skip_not_211": 0, "skip_bad_grade": 0}
+                 "skip_not_sy": 0, "skip_bad_grade": 0}
         disc_seen = {}
         for dcode, dname, grade, scode, sname in records:
             if grade not in VALID_GRADES:
@@ -127,8 +128,8 @@ def run(dry):
             if uid is None:
                 stats["skip_no_univ"] += 1
                 continue
-            if not is_tagged(conn, uid, "211"):
-                stats["skip_not_211"] += 1
+            if not is_tagged(conn, uid, "双一流"):
+                stats["skip_not_sy"] += 1
                 continue
             disc_seen[dname] = disc_seen.get(dname, 0) + 1
             if dry:
