@@ -1,0 +1,8 @@
+# 研径爬虫 · 依赖
+# 静态页解析 + JS 渲染页(加速乐/JS 挑战)兜底
+scrapy==2.11.2
+scrapy-playwright==0.0.34
+playwright==1.44.0
+psycopg2-binary==2.9.9      # 写入 PostgreSQL(与后端同库 kaoyan)
+lxml==5.2.2                 # 解析 HTML 表格
+python-dotenv==1.0.1        # 读取数据库连接配置,避免硬编码

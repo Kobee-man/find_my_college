@@ -11,14 +11,20 @@ export default async function UniversityPage(props: PageProps<"/university/[id]"
   const u = await api.university(uid);
   if (!u) notFound();
 
-  // 并行拉取详情页所需数据
-  const [admissions, assessment, similar] = await Promise.all([
+  // 并行拉取详情页所需数据。国家线作兜底参考(详情页趋势固定看计算机→工学门类)
+  const [admissions, assessment, similar, nationalLines] = await Promise.all([
     api.admissions(uid),
     api.assessment(uid),
     api.similar(uid, 3),
+    api.nationalLines("工学").catch(() => []),
   ]);
   const trend = admissions.trend;
   const offerings = admissions.offerings;
+  // 工学学术学位国家线。仅展示 2024(已接教育部官方源确认);
+  // 2022-2023 尚为机构源待核验值,口径不一致,暂不混展以免误导。
+  const gxLines = nationalLines
+    .filter((n) => n.degreeType === "学术学位" && n.year === 2024)
+    .sort((a, b) => b.year - a.year);
 
   return (
     <main>
@@ -58,7 +64,7 @@ export default async function UniversityPage(props: PageProps<"/university/[id]"
       <section className="mx-auto max-w-6xl px-5 -mt-px">
         <div className="grid grid-cols-2 md:grid-cols-4 divide-x divide-ink/8 bg-white hairline rounded-2xl card-soft overflow-hidden">
           <Stat value={assessment.length.toString()} label="评估学科" />
-          <Stat value={u.enroll.toLocaleString()} label="年招生规模" />
+          <Stat value={u.enroll != null ? u.enroll.toLocaleString() : "—"} label="年招生规模" />
           <Stat value={u.premium} label="整体竞争度" accent />
           <Stat value={u.csRatio} label="计算机报录比" />
         </div>
@@ -77,7 +83,7 @@ export default async function UniversityPage(props: PageProps<"/university/[id]"
             </div>
             <div className="rounded-2_5xl bg-white hairline card-soft p-6">
               <ScoreChart data={trend} />
-              <p className="text-xs text-ink/40 mt-2 text-center">数据来源:{u.name}研究生院公示(示例数据) · 单位:总分</p>
+              <p className="text-xs text-ink/40 mt-2 text-center">计算机科学与技术(学硕)复试线 · 单位:总分 · 以院校官方公布为准</p>
             </div>
           </Reveal>
 
@@ -97,14 +103,20 @@ export default async function UniversityPage(props: PageProps<"/university/[id]"
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-ink/6">
-                    {offerings.map((o) => (
+                    {offerings.length === 0 ? (
+                      <tr>
+                        <td colSpan={5} className="px-5 py-10 text-center text-sm text-ink/45">
+                          暂无公开的招生录取数据 · 可参考下方国家线
+                        </td>
+                      </tr>
+                    ) : offerings.map((o) => (
                       <tr key={o.major} className="hover:bg-accent-soft/40 transition">
                         <td className="px-5 py-4"><div className="font-medium">{o.major}</div><div className="tag text-ink/40">{o.college}</div></td>
                         <td className="px-3 py-4">
                           <span className={`tag rounded px-2 py-0.5 ${o.degree === "学硕" ? "bg-accent-soft text-accent" : "bg-emerald-50 text-emerald-700"}`}>{o.degree}</span>
                         </td>
-                        <td className="px-3 py-4 text-right font-serif font-bold">{o.line}</td>
-                        <td className="px-3 py-4 text-right text-ink/60">{o.plan}</td>
+                        <td className="px-3 py-4 text-right font-serif font-bold">{o.line ?? "—"}</td>
+                        <td className="px-3 py-4 text-right text-ink/60">{o.plan ?? "—"}</td>
                         <td className="px-3 py-4 text-right"><span className="text-accent font-medium">{o.ratio}</span></td>
                       </tr>
                     ))}
@@ -112,7 +124,27 @@ export default async function UniversityPage(props: PageProps<"/university/[id]"
                 </table>
               </div>
             </div>
-            <p className="text-xs text-ink/40 mt-3">完整专业目录共 180+ 个招生方向,此处为热门示例。</p>
+
+            {/* 国家线参考(兜底):标注来源,区别于校线 */}
+            {gxLines.length > 0 && (
+              <div className="mt-4 rounded-2_5xl bg-accent-soft/40 hairline p-5">
+                <div className="flex items-center gap-2">
+                  <span className="tag rounded bg-accent text-white px-2 py-0.5">国家线</span>
+                  <h3 className="font-medium text-sm">工学 · 学术学位(A 区)考研国家线参考</h3>
+                </div>
+                <div className="mt-3 flex flex-wrap gap-4">
+                  {gxLines.map((n) => (
+                    <div key={n.year} className="text-center">
+                      <div className="font-serif font-bold text-xl">{n.totalLine ?? "—"}</div>
+                      <div className="tag text-ink/40">{n.year} 年</div>
+                    </div>
+                  ))}
+                </div>
+                <p className="text-xs text-ink/45 mt-3">
+                  来源:教育部考研国家线 · 国家线为进入复试的最低基准,具体院校复试线通常高于此,以院校官方公布为准。
+                </p>
+              </div>
+            )}
           </Reveal>
         </div>
 

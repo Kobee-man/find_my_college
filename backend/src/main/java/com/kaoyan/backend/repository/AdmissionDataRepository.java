@@ -46,4 +46,7 @@ public interface AdmissionDataRepository extends JpaRepository<AdmissionData, Lo
             """)
     AdmissionData findLatest(@Param("universityId") Long universityId,
                              @Param("majorId") Long majorId);
+
+    /** 管理员录入:按 offering + year 定位既有行(存在则更新,否则新建) */
+    java.util.Optional<AdmissionData> findByOfferingIdAndYear(Long offeringId, Short year);
 }
